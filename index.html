@@ -27,6 +27,7 @@
       </a>
       <nav class="site-nav">
         <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
         <a href="#download">Download</a>
         <a href="support.html">Support</a>
       </nav>
@@ -101,18 +102,80 @@
       </div>
     </section>
 
+    <section id="pricing">
+      <div class="container">
+        <h2>Free forever. <span class="gradient">Pro when you're ready.</span></h2>
+        <p class="sub">The timer, tasks, journal, streaks and your first North Star goal are free for good. Pro adds the coach and protects your momentum.</p>
+
+        <div class="pricing-toggle">
+          <button id="tog-monthly" class="active">Monthly</button>
+          <button id="tog-annual">Annual</button>
+          <span class="save">Save 40%</span>
+        </div>
+
+        <div class="pricing">
+          <!-- Free -->
+          <div class="price-card">
+            <div class="price-name">Free</div>
+            <div class="price-desc">Everything you need to start focusing today.</div>
+            <div class="price-amount">$0</div>
+            <div class="price-note">forever</div>
+            <ul class="price-features">
+              <li>Focus timer: 15 / 20 / 25 / custom</li>
+              <li>Multi-task pinning + subtasks</li>
+              <li>Auto-journal &amp; daily wrap</li>
+              <li>Streaks, XP, achievements</li>
+              <li>1 North Star goal, 3 task groups</li>
+              <li>AI coach with your own OpenAI key</li>
+            </ul>
+            <a href="https://chromewebstore.google.com/" target="_blank" rel="noopener" class="btn-secondary">Add to Chrome</a>
+          </div>
+          <!-- Pro -->
+          <div class="price-card popular">
+            <div class="price-badge">Most Popular</div>
+            <div class="price-name">Pro</div>
+            <div class="price-desc">The AI coach and streak protection that keep ADHD brains going.</div>
+            <div class="price-amount"><span class="per">$</span><span class="price-num" data-monthly="6.99" data-annual="4">6.99</span><span class="per per-text">/mo</span></div>
+            <div class="price-note note-text">&nbsp;</div>
+            <ul class="price-features">
+              <li>Everything in Free</li>
+              <li>AI Focus Coach, no API key needed</li>
+              <li>Daily &amp; weekly AI summaries</li>
+              <li>Streak Freezes, 3 per month</li>
+              <li>Unlimited North Star goals</li>
+              <li>50 task groups</li>
+            </ul>
+            <a href="checkout.html?plan=pro&billing=monthly" data-plan="pro" class="btn-primary">Get Pro</a>
+          </div>
+          <!-- Lifetime -->
+          <div class="price-card">
+            <div class="price-name">Lifetime</div>
+            <div class="price-desc">Pay once, yours forever. No subscription to forget or feel guilty about.</div>
+            <div class="price-amount"><span class="per">$</span>99</div>
+            <div class="price-note">one-time</div>
+            <ul class="price-features">
+              <li>Everything in Pro, forever</li>
+              <li>All future features included</li>
+              <li>No recurring charge, ever</li>
+              <li>Made for the "I'll forget to cancel" brain</li>
+            </ul>
+            <a href="checkout.html?plan=lifetime" data-plan="lifetime" class="btn-secondary">Get Lifetime</a>
+          </div>
+        </div>
+        <p style="text-align:center; font-size: 12.5px; color: var(--text-3); margin-top: 22px;">
+          7-day money-back guarantee. Cancel anytime. Secure checkout via Paddle.
+        </p>
+      </div>
+    </section>
+
     <section id="download">
       <div class="container">
-        <h2>Get it free.</h2>
+        <h2>Get it in <span class="gradient">30 seconds.</span></h2>
         <p class="sub">Available on Chrome. Android coming soon on Google Play. iOS later.</p>
-
         <div class="cta-row">
           <a href="https://chromewebstore.google.com/" class="btn-primary" target="_blank" rel="noopener">+ Add to Chrome</a>
           <a href="#" class="btn-secondary">Coming soon: Google Play</a>
         </div>
-        <p style="text-align:center; font-size: 13px; color: var(--text-3); margin-top: 22px;">
-          Free forever. Optional Pro tier for power features ($6.99/mo, cancel anytime).
-        </p>
       </div>
     </section>
   </main>
@@ -132,6 +195,28 @@
       <div>© 2026 TigerBrandsGlobal. Made with ❤️ for ADHD brains.</div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var mo = document.getElementById('tog-monthly');
+      var an = document.getElementById('tog-annual');
+      function setP(annual) {
+        mo.classList.toggle('active', !annual);
+        an.classList.toggle('active', annual);
+        var num = document.querySelector('.price-num');
+        if (num) num.textContent = annual ? num.dataset.annual : num.dataset.monthly;
+        var note = document.querySelector('.note-text');
+        if (note) note.innerHTML = annual ? '$49 billed yearly, save 40%' : '&nbsp;';
+        var pro = document.querySelector('a[data-plan="pro"]');
+        if (pro) pro.setAttribute('href', 'checkout.html?plan=pro&billing=' + (annual ? 'annual' : 'monthly'));
+      }
+      if (mo && an) {
+        mo.addEventListener('click', function () { setP(false); });
+        an.addEventListener('click', function () { setP(true); });
+        setP(false);
+      }
+    })();
+  </script>
 
 </body>
 </html>
