@@ -56,19 +56,17 @@
   </div>
 
   <script>
-    // ── Config: same Paddle account as ReplyMind (TIGERBESTBRANDS). Paste the
-    // account client-side token and the 3 Dopamodoro price ids after creating
-    // them in Paddle. Until then the page shows a notice instead of charging.
-    var PADDLE_TOKEN = 'PASTE_PADDLE_CLIENT_TOKEN';
+    // Public Paddle client-side token. Secret API keys must never be placed here.
+    var PADDLE_TOKEN = 'live_fdc940732c5e24247a4132b2e80';
     var plans = {
       pro: {
         name: 'Pro',
-        monthly: { price: '6.99', period: '/month', priceId: 'PASTE_PRO_MONTHLY_PRICE_ID' },
-        annual:  { price: '49',   period: '/year',  priceId: 'PASTE_PRO_ANNUAL_PRICE_ID', note: 'Just $4/mo, billed yearly' }
+        monthly: { price: '6.99', period: '/month', priceId: 'pri_01kzbwx69dtmdc0mft9kzcw0a4' },
+        annual:  { price: '49',   period: '/year',  priceId: 'pri_01kzbwx6mtdyd3xaf43zq2mbyz', note: 'Just $4/mo, billed yearly' }
       },
       lifetime: {
         name: 'Lifetime',
-        once: { price: '99', period: ' one-time', priceId: 'PASTE_LIFETIME_PRICE_ID', note: 'Pay once. Yours forever.' }
+        once: { price: '99', period: ' one-time', priceId: 'pri_01kzbwx6zx107p47keqcmyxn24', note: 'Pay once. Yours forever.' }
       }
     };
 
