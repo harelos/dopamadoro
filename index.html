@@ -145,7 +145,7 @@
               <li>Unlimited North Star goals</li>
               <li>50 task groups</li>
             </ul>
-            <a href="checkout.html?plan=pro&billing=monthly" data-plan="pro" class="btn-primary">Get Pro</a>
+            <a href="https://www.replymind.xyz/dopamodoro/checkout.html?plan=pro&billing=monthly" data-plan="pro" class="btn-primary">Get Pro</a>
           </div>
           <!-- Lifetime -->
           <div class="price-card">
@@ -159,7 +159,7 @@
               <li>No recurring charge, ever</li>
               <li>Made for the "I'll forget to cancel" brain</li>
             </ul>
-            <a href="checkout.html?plan=lifetime" data-plan="lifetime" class="btn-secondary">Get Lifetime</a>
+            <a href="https://www.replymind.xyz/dopamodoro/checkout.html?plan=lifetime" data-plan="lifetime" class="btn-secondary">Get Lifetime</a>
           </div>
         </div>
         <p style="text-align:center; font-size: 12.5px; color: var(--text-3); margin-top: 22px;">
@@ -208,7 +208,7 @@
         var note = document.querySelector('.note-text');
         if (note) note.innerHTML = annual ? '$49 billed yearly, save 40%' : '&nbsp;';
         var pro = document.querySelector('a[data-plan="pro"]');
-        if (pro) pro.setAttribute('href', 'checkout.html?plan=pro&billing=' + (annual ? 'annual' : 'monthly'));
+        if (pro) pro.setAttribute('href', 'https://www.replymind.xyz/dopamodoro/checkout.html?plan=pro&billing=' + (annual ? 'annual' : 'monthly'));
       }
       if (mo && an) {
         mo.addEventListener('click', function () { setP(false); });
